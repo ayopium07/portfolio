@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    agentUpgrade: 'security',
+  },
   // Keep old .html URLs working (links shared before the Next.js migration)
   async redirects() {
     return [
