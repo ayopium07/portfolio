@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Eyes from '@/components/Eyes';
-import EmailCapture from '@/components/EmailCapture';
+import HeroEditorial from '@/components/HeroEditorial';
 import ProjectCard from '@/components/ProjectCard';
 import FAQ from '@/components/FAQ';
 import CTA from '@/components/CTA';
@@ -62,83 +62,7 @@ export default function Home() {
   return (
     <>
       {/* ---------------- Hero ---------------- */}
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="glow" aria-hidden="true" />
-
-        <div className="wrap hero-inner">
-          <Link href="/contact" className="badge rv" id="hero-badge">
-            <span className="dot" />
-            Available for new projects
-            <span aria-hidden="true">→</span>
-          </Link>
-
-          <h1 id="hero-title" className="display rv" style={{ '--d': '80ms' }}>
-            Crafting digital excellence for <span className="serif">modern brands</span>
-            <Eyes />
-          </h1>
-
-          <p className="lead rv" style={{ '--d': '160ms' }}>
-            I&apos;m Joshua — a web &amp; mobile developer in {site.location.split(',')[0]} building
-            responsive websites and cross-platform apps that solve real problems and keep people
-            engaged. Secure by default, pixel-perfect by habit.
-          </p>
-
-          <div className="rv" style={{ '--d': '240ms', width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-            <EmailCapture
-              id="hero"
-              cta="Start a project"
-              note="Freelance, full-time or collab. I reply within 24 hours."
-            />
-          </div>
-
-          {/* Compact sticker row for small screens */}
-          <div className="hero-mobile-stickers" aria-hidden="true">
-            <div className="sticker card-check">
-              <span className="check">✓</span> Shipped to iOS &amp; Android
-            </div>
-            <div className="sticker sticker-orange card-stat">
-              <span className="mono">Shipped · since 2023</span>
-              <b>7+ projects</b>
-            </div>
-          </div>
-        </div>
-
-        {/* Floating stickers (desktop) */}
-        <div className="floaters" aria-hidden="true">
-          <a className="floater f-project" href="https://www.festivalofchange.org/" target="_blank" rel="noopener noreferrer" tabIndex={-1}>
-            <div className="sticker card-project">
-              <span className="thumb"><img src="/images/FOC25.jpg" alt="" /></span>
-              <span>
-                <b>Festival of Change 25</b>
-                <span className="mono">2025 · Next.js · Web</span>
-              </span>
-            </div>
-          </a>
-
-          <div className="floater f-chat">
-            <div className="sticker card-chat">
-              <span className="mono">Client DM · SWIP</span>
-              <div className="bubble">Can we launch the new site this week?</div>
-              <div className="reply">
-                <span className="typing"><Eyes /><i /><i /><i /></span>
-              </div>
-            </div>
-          </div>
-
-          <div className="floater f-check">
-            <div className="sticker card-check">
-              <span className="check">✓</span> Shipped to iOS &amp; Android
-            </div>
-          </div>
-
-          <div className="floater f-stat">
-            <div className="sticker sticker-orange card-stat">
-              <span className="mono">Missed deadlines · to date</span>
-              <b>0</b>
-            </div>
-          </div>
-        </div>
-      </section>
+      <HeroEditorial projects={projects} clients={clients} site={site} />
 
       {/* ---------------- Clients marquee ---------------- */}
       <section className="clients" aria-label="Organisations I've built for">

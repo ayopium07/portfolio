@@ -49,13 +49,17 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${interTight.variable} ${instrument.variable} ${mono.variable}`}>
+    <html
+      lang="en"
+      className={`${interTight.variable} ${instrument.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <noscript>
           <style>{`.rv{opacity:1!important;transform:none!important}`}</style>
         </noscript>
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <Header />
         <main>{children}</main>
         <Footer />
